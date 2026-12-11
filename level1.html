@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look Closer · Vidyashilp CTF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-level="1">
+<header id="site-header"></header>
+<main>
+<h1><span class="tag">Level 1 · 50 pts</span>Look Closer</h1>
+<div class="panel mission"><p>The flag is on this page. You just can't <em>see</em> it. Web pages are built from code, and developers sometimes leave notes in that code that never appear on screen.</p></div>
+
+<!-- Nice work, detective! Here is your flag: FLAG{v13w_s0urc3_n1nj4} -->
+<div class="panel" id="flag-box"></div>
+<h2>Stuck?</h2>
+<details><summary>Hint 1</summary>Every web page is made of HTML. Can you see the HTML behind this one?</details>
+<details><summary>Hint 2</summary>Right-click an empty part of the page and choose <strong>View Page Source</strong>, or press <code>Ctrl + U</code> (<code>⌘ + Option + U</code> on Mac).</details>
+<details><summary>Hint 3</summary>HTML comments look like <code>&lt;!-- like this --&gt;</code>. Use <code>Ctrl + F</code> in the source view and search for <code>FLAG</code>.</details>
+<details class="lesson"><summary>Why this matters in real life</summary>Real developers have accidentally left passwords, internal links and to-do notes in comments that anyone can read. Security testers always check the source first.</details>
+<div class="nav-levels"><a href="index.html">← All levels</a><a href="level2.html">Level 2 →</a></div>
+</main>
+<footer>Only hack this site. Trying these tricks on real websites without permission is illegal.</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome, agent. · Vidyashilp CTF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<h1><span class="tag">Mission briefing</span>Welcome, agent.</h1>
+
+<p class="lead">Before the 17th December 2026 session on cybersecurity in AI, prove you've got the instincts of a security researcher.
+There are <strong>8 levels</strong>. Each one hides a <strong>flag</strong>: a secret code that looks like <code>FLAG{something}</code>.
+Find it, paste it into the box on that level, and collect points.</p>
+
+<div class="panel">
+  <label for="player-name">Your name (so you get credit)</label>
+  <div class="row"><input id="player-name" type="text" placeholder="e.g. Priya S." maxlength="40"></div>
+</div>
+
+<h2>Levels</h2>
+<div class="grid" id="levels"></div>
+
+<h2>Your proof code</h2>
+<div class="panel" id="proof"></div>
+
+<h2>Rules of engagement</h2>
+<div class="panel">
+<ul class="rules">
+  <li>✅ Everything you need is on <strong>this site</strong>. No other websites required.</li>
+  <li>✅ Use your browser's built-in tools: view source, developer tools (<code>F12</code>), select-all.</li>
+  <li>✅ Work with a friend if you like, but explain the trick to each other, don't just share flags.</li>
+  <li>🚫 Never try these tricks on any other website. That's illegal without permission. The 17th December 2026 session is where we practise more, legally.</li>
+  <li>💡 Progress is saved in <em>this browser</em>. Use the same device and browser each time.</li>
+</ul>
+</div>
+
+
+</main>
+<footer>Only hack this site. Trying these tricks on real websites without permission is illegal.</footer>
+<script src="app.js"></script>
+</body>
+</html>

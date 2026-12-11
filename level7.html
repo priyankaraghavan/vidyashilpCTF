@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Robots Allowed · Vidyashilp CTF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-level="7">
+<header id="site-header"></header>
+<main>
+<h1><span class="tag">Level 7 · 200 pts</span>No Robots Allowed</h1>
+<div class="panel mission"><p>Search engines send <em>robots</em> to read every website. Websites can give those robots a file listing places they should <strong>not</strong> visit. But humans can read that file too… Find the forbidden area. The flag is waiting inside.</p></div>
+
+<div class="panel" id="flag-box"></div>
+<h2>Stuck?</h2>
+<details><summary>Hint 1</summary>The file is always called <code>robots.txt</code>.</details>
+<details><summary>Hint 2</summary>Look at the address bar. Replace <code>level7.html</code> at the end with <code>robots.txt</code> and press Enter.</details>
+<details><summary>Hint 3</summary>The file mentions a folder. Replace <code>robots.txt</code> in the address with that folder's name (e.g. <code>…/folder-name/</code>).</details>
+<details class="lesson"><summary>Why this matters in real life</summary><code>robots.txt</code> is a polite request, not a lock. Attackers read it first because it can point straight to admin pages and hidden areas.</details>
+<div class="nav-levels"><a href="level6.html">← Level 6</a><a href="level8.html">Level 8 →</a></div>
+</main>
+<footer>Only hack this site. Trying these tricks on real websites without permission is illegal.</footer>
+<script src="app.js"></script>
+</body>
+</html>

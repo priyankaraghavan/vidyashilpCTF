@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Login · Vidyashilp CTF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-level="8">
+<header id="site-header"></header>
+<main>
+<h1><span class="tag">Level 8 · 250 pts</span>Admin Login</h1>
+<div class="panel mission"><p>This is the admin panel. Only someone with the password can see the flag… or so the developer thought. You don't know the password. Get in anyway.</p></div>
+<div class="panel">
+  <form class="login" id="login-form" autocomplete="off">
+    <label for="u">Username</label>
+    <input id="u" type="text" spellcheck="false">
+    <label for="pw">Password</label>
+    <input id="pw" type="password">
+    <button type="submit">Log in</button>
+    <p id="login-msg" role="status"></p>
+  </form>
+</div>
+<div class="panel" id="flag-box"></div>
+<h2>Stuck?</h2>
+<details><summary>Hint 1</summary>Where does the password check happen: on a server far away, or right here in your browser?</details>
+<details><summary>Hint 2</summary>If the check is in your browser, the code that does the checking must be in the page. View the source (<code>Ctrl + U</code>) and scroll to the bottom.</details>
+<details><summary>Hint 3</summary>The password is stored in Base64. Remember Level 3? <code>atob("...")</code> in the console.</details>
+<details class="lesson"><summary>Why this matters in real life</summary>Never trust the client! Anything sent to a user's browser can be read and changed by that user. Real logins must be checked on the server. You'll see this mistake again in the 17th December 2026 session.</details>
+<div class="nav-levels"><a href="level7.html">← Level 7</a><a href="index.html">All levels →</a></div>
+</main>
+<footer>Only hack this site. Trying these tricks on real websites without permission is illegal.</footer>
+<script src="app.js"></script>
+<script>
+  // TODO: move this check to the server before launch!!
+  document.getElementById("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var user = document.getElementById("u").value.trim();
+    var pass = document.getElementById("pw").value;
+    var msg = document.getElementById("login-msg");
+    if (user === "admin" && pass === atob("anVpY2Vib3g0Mg==")) {
+      msg.className = "granted";
+      msg.textContent = "ACCESS GRANTED: " + atob("RkxBR3tuM3Yzcl90cnU1dF90aDNfY2wxM250fQ==");
+    } else {
+      msg.className = "denied";
+      msg.textContent = "ACCESS DENIED";
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie Jar · Vidyashilp CTF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-level="6">
+<header id="site-header"></header>
+<main>
+<h1><span class="tag">Level 6 · 150 pts</span>Cookie Jar</h1>
+<div class="panel mission"><p>When you opened this page, the website quietly saved a little note in your browser. Websites do this all the time to remember who you are. Find the note.</p></div>
+
+<div class="panel" id="flag-box"></div>
+<h2>Stuck?</h2>
+<details><summary>Hint 1</summary>These little notes are called <strong>cookies</strong> 🍪.</details>
+<details><summary>Hint 2</summary>Open developer tools (<code>F12</code>). In Chrome/Edge go to <strong>Application → Cookies</strong>; in Firefox go to <strong>Storage → Cookies</strong>.</details>
+<details><summary>Hint 3</summary>Shortcut: in the <strong>Console</strong>, type <code>document.cookie</code> and press Enter.</details>
+<details class="lesson"><summary>Why this matters in real life</summary>Cookies often keep you logged in. If an attacker steals your login cookie, they can become you without knowing your password. That's why you should never paste code a stranger gives you into the console!</details>
+<div class="nav-levels"><a href="level5.html">← Level 5</a><a href="level7.html">Level 7 →</a></div>
+</main>
+<footer>Only hack this site. Trying these tricks on real websites without permission is illegal.</footer>
+<script src="app.js"></script>
+<script>
+  // Saving a note for later...
+  document.cookie = "secret_note=" + atob("RkxBR3tjMDBrMTNfbTBuc3Qzcn0=") + "; SameSite=Lax";
+</script>
+</body>
+</html>

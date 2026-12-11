@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caesar's Secret · Vidyashilp CTF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-level="4">
+<header id="site-header"></header>
+<main>
+<h1><span class="tag">Level 4 · 100 pts</span>Caesar's Secret</h1>
+<div class="panel mission"><p>Over 2,000 years ago Julius Caesar hid messages by shifting every letter along the alphabet. We found this message. Crack it!</p></div>
+<div class="cipher">IODJ{mxolxv_zdv_khuh}</div>
+<div class="panel tool">
+  <label for="shift-in">Cipher wheel. Type a message and try different shifts</label>
+  <input id="shift-in" type="text" placeholder="Paste the secret message here" spellcheck="false">
+  <label for="shift-n">Shift back by: <span id="shift-val" class="mono">1</span></label>
+  <input id="shift-n" type="range" min="1" max="25" value="1">
+  <output id="shift-out" aria-live="polite"></output>
+</div>
+<div class="panel" id="flag-box"></div>
+<h2>Stuck?</h2>
+<details><summary>Hint 1</summary>The message starts <code>IODJ</code> and every flag starts <code>FLAG</code>. How far is <strong>I</strong> from <strong>F</strong> in the alphabet?</details>
+<details><summary>Hint 2</summary>Paste the message into the cipher wheel and slide until it starts with <code>FLAG</code>.</details>
+<details class="lesson"><summary>Why this matters in real life</summary>There are only 25 possible shifts, so a computer can try them all in a blink. That's called a <strong>brute-force attack</strong>, and it's why modern encryption uses keys with trillions of trillions of possibilities.</details>
+<div class="nav-levels"><a href="level3.html">← Level 3</a><a href="level5.html">Level 5 →</a></div>
+</main>
+<footer>Only hack this site. Trying these tricks on real websites without permission is illegal.</footer>
+<script src="app.js"></script>
+<script>
+(function () {
+  const inp = document.getElementById('shift-in'), n = document.getElementById('shift-n');
+  const out = document.getElementById('shift-out'), val = document.getElementById('shift-val');
+  function shift(s, k) {
+    return s.replace(/[a-z]/gi, ch => {
+      const base = ch <= 'Z' ? 65 : 97;
+      return String.fromCharCode((ch.charCodeAt(0) - base - k + 26) % 26 + base);
+    });
+  }
+  function update() { val.textContent = n.value; out.textContent = shift(inp.value, Number(n.value)); }
+  inp.addEventListener('input', update); n.addEventListener('input', update); update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strange Letters · Vidyashilp CTF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-level="3">
+<header id="site-header"></header>
+<main>
+<h1><span class="tag">Level 3 · 100 pts</span>Strange Letters</h1>
+<div class="panel mission"><p>We intercepted this message. It's not encrypted, just <em>encoded</em>: written in a different alphabet computers use to send data safely.</p></div>
+<div class="cipher">RkxBR3tiNHMzXzY0X2QzYzBkM2R9</div>
+<div class="panel" id="flag-box"></div>
+<h2>Stuck?</h2>
+<details><summary>Hint 1</summary>Mixed upper and lower case letters and numbers, sometimes ending in <code>=</code>… that's a classic sign of <strong>Base64</strong>.</details>
+<details><summary>Hint 2</summary>Your browser can decode Base64. Press <code>F12</code> to open developer tools and click the <strong>Console</strong> tab.</details>
+<details><summary>Hint 3</summary>In the console type <code>atob("RkxBR3tiNHMzXzY0X2QzYzBkM2R9")</code> and press Enter. (<code>atob</code> means "ASCII from binary".)</details>
+<details class="lesson"><summary>Why this matters in real life</summary>Encoding is <strong>not</strong> security: anyone can reverse it. Attackers regularly find passwords "hidden" in Base64 inside apps and websites.</details>
+<div class="nav-levels"><a href="level2.html">← Level 2</a><a href="level4.html">Level 4 →</a></div>
+</main>
+<footer>Only hack this site. Trying these tricks on real websites without permission is illegal.</footer>
+<script src="app.js"></script>
+</body>
+</html>

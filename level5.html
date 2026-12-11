@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer Whispers · Vidyashilp CTF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-level="5">
+<header id="site-header"></header>
+<main>
+<h1><span class="tag">Level 5 · 150 pts</span>Developer Whispers</h1>
+<div class="panel mission"><p>Developers use a hidden message area in the browser to test their code. Our developer left something there for you when this page loaded.</p></div>
+
+<div class="panel" id="flag-box"></div>
+<h2>Stuck?</h2>
+<details><summary>Hint 1</summary>Press <code>F12</code> (or right-click → <strong>Inspect</strong>) to open developer tools.</details>
+<details><summary>Hint 2</summary>Click the <strong>Console</strong> tab. If it's empty, reload the page with the console open.</details>
+<details><summary>Hint 3</summary>Viewing the page source won't help much this time: the flag is built by code in <code>level5.js</code>.</details>
+<details class="lesson"><summary>Why this matters in real life</summary>Real websites sometimes print debugging information (user details, error messages, even secret keys) to the console where any visitor can read it.</details>
+<div class="nav-levels"><a href="level4.html">← Level 4</a><a href="level6.html">Level 6 →</a></div>
+</main>
+<footer>Only hack this site. Trying these tricks on real websites without permission is illegal.</footer>
+<script src="app.js"></script>
+<script src="level5.js"></script>
+</body>
+</html>
