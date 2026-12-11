@@ -1,0 +1,124 @@
+:root {
+  --bg: #0b1020;
+  --panel: #131a2e;
+  --panel-2: #1a2340;
+  --line: #26314f;
+  --text: #e6ebf5;
+  --muted: #8d98b3;
+  --accent: #3cf29a;
+  --accent-2: #5cc8ff;
+  --bad: #ff6b7a;
+  --warn: #ffc857;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: radial-gradient(1200px 600px at 80% -10%, #16224a 0%, transparent 60%), var(--bg);
+  color: var(--text);
+  font: 17px/1.6 var(--sans);
+  min-height: 100vh;
+}
+a { color: var(--accent-2); }
+
+#site-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.9rem 1.5rem; border-bottom: 1px solid var(--line);
+  background: rgba(11, 16, 32, 0.85); position: sticky; top: 0; backdrop-filter: blur(6px); z-index: 5;
+}
+.brand { font-family: var(--mono); font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: 0.02em; }
+.prompt { color: var(--accent); }
+.score-pill {
+  font-family: var(--mono); font-size: 0.9rem; padding: 0.3rem 0.8rem; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel);
+}
+.score-pill strong { color: var(--accent); }
+
+main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+h1 { font-family: var(--mono); font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+h1 .tag { display: block; font-size: 0.85rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem; }
+h2 { font-family: var(--mono); font-size: 1.2rem; margin-top: 2.2rem; }
+.lead { font-size: 1.1rem; color: #cdd5e6; }
+.muted { color: var(--muted); }
+.small { font-size: 0.88rem; }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 1.25rem 1.4rem; margin: 1.25rem 0;
+}
+.mission { border-left: 4px solid var(--accent); }
+.rules li { margin: 0.25rem 0; }
+
+code, .mono { font-family: var(--mono); background: var(--panel-2); padding: 0.1rem 0.4rem; border-radius: 6px; font-size: 0.92em; }
+.cipher {
+  font-family: var(--mono); font-size: clamp(1.1rem, 3.5vw, 1.6rem); word-break: break-all;
+  background: #070b17; border: 1px dashed var(--accent-2); color: var(--accent-2);
+  padding: 1rem 1.2rem; border-radius: 10px; text-align: center; letter-spacing: 0.04em;
+}
+
+details { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 1rem; margin: 0.6rem 0; }
+details summary { cursor: pointer; font-weight: 600; }
+details[open] summary { margin-bottom: 0.4rem; }
+details.lesson summary { color: var(--accent); }
+
+/* Level grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+.card {
+  display: flex; flex-direction: column; gap: 0.15rem; text-decoration: none; color: var(--text);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--accent-2); }
+.card h3 { margin: 0.3rem 0 0; font-size: 1.05rem; }
+.card-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.card .pts { color: var(--warn); }
+.card .skill { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.card .status { margin-top: auto; padding-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+.card.done { border-color: rgba(60, 242, 154, 0.5); background: linear-gradient(180deg, rgba(60, 242, 154, 0.08), var(--panel)); }
+.card.done .status { color: var(--accent); }
+
+/* Forms */
+label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+.row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+input[type="text"], input[type="password"] {
+  flex: 1 1 240px; font: 1rem var(--mono); color: var(--text); background: #070b17;
+  border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.9rem; outline: none;
+}
+input:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(92, 200, 255, 0.2); }
+button, .btn {
+  font: 600 1rem var(--sans); cursor: pointer; border: 0; border-radius: 10px; padding: 0.7rem 1.2rem;
+  background: var(--accent); color: #04130b; text-decoration: none; display: inline-block;
+}
+button:hover, .btn:hover { filter: brightness(1.1); }
+.msg { min-height: 1.4em; margin: 0.5rem 0 0; font-weight: 600; }
+.msg.bad { color: var(--bad); }
+.msg.warn { color: var(--warn); }
+.solved {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; font-weight: 600;
+  background: rgba(60, 242, 154, 0.1); border: 1px solid rgba(60, 242, 154, 0.5); padding: 1rem 1.2rem; border-radius: 12px;
+}
+.pop { animation: pop 0.4s ease; }
+@keyframes pop { 0% { transform: scale(0.95); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+.proof-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.8rem; }
+.proof-card div { background: var(--panel-2); border-radius: 10px; padding: 0.7rem 0.9rem; display: flex; flex-direction: column; }
+.proof-card .code { font-family: var(--mono); color: var(--accent); font-size: 1.2rem; letter-spacing: 0.1em; }
+
+/* Level 2: text that blends into the panel */
+.blend { color: var(--panel); }
+.blend::selection { color: #000; background: var(--warn); }
+
+/* Level 4 tool */
+.tool { display: grid; gap: 0.7rem; }
+.tool input[type="range"] { width: 100%; accent-color: var(--accent); }
+.tool output { font-family: var(--mono); font-size: 1.2rem; background: #070b17; padding: 0.8rem 1rem; border-radius: 10px; min-height: 2.8rem; word-break: break-all; }
+
+/* Level 8 login */
+.login { max-width: 360px; display: grid; gap: 0.7rem; }
+.login input { flex: none; width: 100%; }
+.denied { color: var(--bad); font-weight: 600; }
+.granted { color: var(--accent); font-weight: 700; font-family: var(--mono); font-size: 1.2rem; }
+
+.nav-levels { display: flex; justify-content: space-between; margin-top: 2rem; font-size: 0.95rem; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; border-top: 1px solid var(--line); }

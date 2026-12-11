@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher: check a proof code · Vidyashilp CTF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<h1><span class="tag">For the organiser</span>Teacher: check a proof code</h1>
+
+<p class="lead">Enter a student's name and proof code to see which levels they solved.</p>
+<div class="panel">
+  <label for="v-name">Student name (as they typed it)</label>
+  <div class="row"><input id="v-name" type="text"></div>
+  <label for="v-code" style="margin-top:.8rem">Proof code</label>
+  <div class="row"><input id="v-code" type="text" maxlength="8" spellcheck="false"><button id="v-go" type="button">Check</button></div>
+  <p id="v-out" class="msg"></p>
+</div>
+
+
+</main>
+<footer>Only hack this site. Trying these tricks on real websites without permission is illegal.</footer>
+<script src="app.js"></script>
+<script>
+document.getElementById("v-go").addEventListener("click", function () {
+  var name = document.getElementById("v-name").value;
+  var code = document.getElementById("v-code").value.trim().toUpperCase();
+  var out = document.getElementById("v-out");
+  var ids = LEVELS.map(function (l) { return l.id; });
+  for (var mask = 1; mask < (1 << ids.length); mask++) {
+    var set = ids.filter(function (_, i) { return mask & (1 << i); });
+    if (proofCode(name, set) === code) {
+      var pts = LEVELS.filter(function (l) { return set.indexOf(l.id) >= 0; }).reduce(function (s, l) { return s + l.points; }, 0);
+      out.className = "msg"; out.style.color = "var(--accent)";
+      out.textContent = "✅ Valid. Levels " + set.join(", ") + " solved: " + pts + " points.";
+      return;
+    }
+  }
+  out.className = "msg bad"; out.style.color = "";
+  out.textContent = "❌ No match. Check the name is spelled exactly as the student typed it.";
+});
+</script>
+</body>
+</html>
